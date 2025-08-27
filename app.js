@@ -19,6 +19,10 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 
-const PORT = process.env.PORT || 3000;
+// 👇 Root route for browser test
+app.get('/', (req, res) => {
+  res.send("✅ API is running... Use /api/auth or /api/users");
+});
 
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
